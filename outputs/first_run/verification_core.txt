@@ -1,0 +1,5 @@
+Exact arithmetic: all displayed timing, pooling, financing, reserve and coupon examples passed.
+200 direct primal versus normalized support-dual issuance ceilings: passed; maximum discrepancy 8.882e-15.
+All three commitment-regime ceilings and both reserve ceilings match direct LPs.
+150 exact PV-matched polynomial perturbations; all 1193 distinct-rate pairs exhibit both signs at the support knots.
+All checks passed.

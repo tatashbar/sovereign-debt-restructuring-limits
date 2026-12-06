@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{accent}{HTML}{205D65}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={The limits of sovereign debt restructuring and optimal borrowing under repeated shocks}}
+
+\title{The limits of sovereign debt restructuring\\ and optimal borrowing under repeated shocks}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can a sovereign fail to restructure voluntarily even when available resources have unchanged present value for every creditor? We characterize joint acceptance under heterogeneous discount factors and a shared dated fiscal budget. For two valuation classes, a positive-part transform exactly orders the acceptance frontiers; matching a third distinct exponential valuation rules out a uniform ranking of any distinct-rate pair after a nontrivial timing change. Individual present values generally do not identify joint feasibility. We derive exact financing ceilings under sequential participation, including arbitrary finite shock trees, and establish how much liquid intercreditor funding would remove the timing constraint. The same frontier enters a competitive issuance and settlement model with explicit rejection payoffs. Lower borrowing can maximize welfare under either collective or independent enforcement, with strict preferences and an open set of parameters. The results are conditional on restricted claim transfers, fiscal capacities and credible enforcement alternatives. A finite-knot diagnostic complements, rather than replaces, debt sustainability and comparability assessments. The analysis is theoretical and uses no country data or empirical calibration.
+\end{abstract}
+
+\noindent\textbf{Keywords:} sovereign debt; restructuring; creditor heterogeneity; timing of fiscal capacity; limited commitment; optimal borrowing.
+
+\noindent\textbf{JEL codes:} F34, H63, G33, D81.
+
+\section{Introduction}
+A sovereign can possess enough resources to satisfy each creditor separately and still lack a payment allocation that satisfies all creditors jointly. The problem is not necessarily the amount of debt alone. Different creditors value early and late payments differently, while a unit of fiscal cash can be paid only once. A shock that changes the timing of resources, without changing their total value under any creditor's discount factor, can therefore change the possibility of voluntary agreement.
+
+This paper answers two connected questions. First, what is the limit of a restructuring when the parties can freely choose fiscal cash-flow terms but cannot unilaterally extinguish enforceable rejection rights? Second, how much should the sovereign borrow before facing the next shock? The link is the joint creditor-acceptance frontier: it constrains issuance and determines the states in which enforcement, rather than voluntary settlement, occurs.
+
+The central finding is a characterization of what individual present-value measures miss. With two creditors, a mean-preserving spread of relative discounted resource weights expands the joint acceptance set, in an exact sense. With at least three distinct discount factors, preserving every creditor's aggregate present value prevents any nontrivial change from being uniformly favorable to any distinct-rate creditor pair: each pair has reservation vectors made feasible by the change and other vectors made infeasible. This is a geometric statement about competing allocations, not about the size of a haircut. A three-date example connects the frontier to sequential participation and competitive issuance. An explicit settlement game, with both collective and independent enforcement, then yields an exact choice between safe and risky borrowing. The tree extension allows further shocks before settlement.
+
+The distinction between ex ante and history-by-history participation is established in the limited-commitment literature. We do not claim a new general theory of that distinction, linear-programming duality, or natural debt limits. Nor is the description of the joint feasible set new: it is the individual pieces set of the fair-division literature (Section~\ref{sec:local}). Rather, we isolate the implications of heterogeneous exponential valuation for the information content of aggregate debt-service measures, and carry those implications through a specified financing and enforcement mechanism. The key economic restriction is segmented creditor finance: creditor classes cannot necessarily buy one another out at their reservation values with unrestricted liquid funds. We characterize that restriction explicitly rather than assume that permission to trade implies consolidation. Contract terms are flexible within a given fiscal envelope, not across all possible institutions. In particular, creditors cannot create resources by changing a coupon, and a court-enabled recovery is not a free voluntary transfer. If legal rights can be waived or replicated costlessly, the relevant feasible set changes.
+
+\section{Related literature}
+\paragraph{Sovereign borrowing and renegotiation.} Eaton and Gersovitz~\cite{eaton} establish the role of repayment incentives in sovereign lending; Bulow and Rogoff~\cite{bulowrecontract} study continuous recontracting and Bulow and Rogoff~\cite{bulowforget} the limits of reputation as a basis for sovereign debt. Arellano~\cite{arellano} links default to income fluctuations, while Yue~\cite{yue} models renegotiated recovery and default. Krugman~\cite{krugman} distinguishes financing from debt forgiveness in the presence of debt overhang. The worst-path resource benchmark is the natural debt limit familiar from Aiyagari~\cite{aiyagari} and Mendoza and Oviedo~\cite{mendoza}; fiscal limits and fiscal fatigue are developed in Ghosh et al.~\cite{ghosh}. Our safe limit is instead a joint acceptance limit conditional on specified rights and funding shares; it can be strictly lower even when the conventional resource tests pass. This is not a claim about the equilibrium debt limits of those broader models.
+
+\paragraph{Limited commitment.} Thomas and Worrall~\cite{thomasworrall} characterize self-enforcing contracts. Kehoe and Levine~\cite{kehoellevine} derive endogenous debt limits from individual rationality, and Kocherlakota~\cite{kocherlakota} studies efficient risk sharing without commitment. Alvarez and Jermann~\cite{alvarezjermann} connect solvency constraints to equilibrium pricing and reduced risk sharing. Ligon, Thomas and Worrall~\cite{ligon} characterize insurance subject to ongoing participation. Marcet and Marimon~\cite{marcet} develop recursive contracts with forward-looking constraints. Our sequential versus pooled comparison is a finite, linear specialization of this logic: its common-subgradient condition is ordinary convex optimality, not a new principle of dynamic contracting. What is distinctive in the present exercise is the cross-creditor timing geometry and the explicit mapping of that geometry to secured sovereign issuance. The risk-sharing literature also cautions that savings, contract trading, and enforcement institutions can change the attainable allocations.
+
+\paragraph{Claims, collateral and debt maturity.} Hart and Moore~\cite{hartmoore} model debt renegotiation with liquidation alternatives; Bolton and Jeanne~\cite{boltonjeanne} show that competition among lenders can make sovereign debt excessively difficult to restructure, and study the role of seniority. Hatchondo, Martinez and Sosa-Padilla~\cite{hatchondoexchange} study voluntary debt exchanges, Hatchondo, Martinez and Sosa-Padilla~\cite{hatchondodilution} debt dilution, Mihalache~\cite{mihalache} resolution through maturity extension and Arellano, Mateos-Planas and R\'ios-Rull~\cite{partial} partial default. Fern\'andez and Martin~\cite{fernandez} study the mix of short and long debt together with regimes of write-downs or maturity extensions; their creditors differ in the maturity they hold, not in their discount factors. Gelpern et al.~\cite{gelpern} discuss contractual security, restricted accounts and repayment protections. These works motivate explicit rejection rights, but we do not infer the existence or prevalence of the particular settlement technology assumed below. Especially close on heterogeneous creditor patience, Ghosal and Miller~\cite{ghosalmiller} derive a bargaining mechanism with early and late exchanges. Our object is instead the feasible allocation of a fixed dated fiscal budget, with all reservation rights specified. The valuation distinction between the coupon and the discount rate is established in haircut measurement \cite{kozack,sturzenegger,cruces}; the IMF~\cite{imf2014} discusses reprofiling as a policy option. We therefore treat coupon-menu limits as a conditional benchmark, not the main mechanism.
+
+\paragraph{Contingency and mathematical methods.} State-contingent debt is studied by Borensztein and Mauro~\cite{borensztein}, Guerson~\cite{guerson} and Roch and Rold\'an~\cite{roch}; Consiglio and Zenios~\cite{consiglio} formulate multistage restructuring optimization. Ben-Tal et al.~\cite{ben-tal} develop adjustable robust optimization, while Epstein and Schneider~\cite{epstein} and Riedel~\cite{riedel} explain issues of recursive consistency under uncertainty. We use specified conditional probabilities and common information, not a nonrectangular ambiguity set. The separating-hyperplane argument used below is standard, and the set it describes is the individual pieces set of fair division~\cite{dubins,barbanel}; the two-creditor characterization uses the classical convex order \cite{shaked} and is closely related to the lift-zonoid representation of distributions in Koshevoy and Mosler~\cite{koshevoymosler}. In fact, for a pair the full-use allocation maps affinely into that classical two-dimensional set: assigning fraction $g_t$ to the impatient creditor produces $(Z_i-d_i,d_j)=\sum_t q_i^t c_tg_t(1,u_t)$ when $d_i,d_j$ denote the actual full-use recoveries. The mathematical order and its ability to identify the measure are not new; the implication of a third matched exponential valuation for sovereign joint acceptance, and its role in the financing exercise, are the focus here. Szab\'o and Zs\'ot\'er~\cite{szabo} examine a different institutional mechanism: repayment cutoffs and constrained-equal-awards allocations may create discontinuous incentives, while a proportional scaling rule modifies enforceable obligations. That is a strategic claims-division game, whereas the present paper varies dated resources holding reservation rights fixed, and explicitly chooses the aggregate issue size. Neither result implies the other.
+
+\section{A local restructuring frontier}
+\label{sec:local}
+\subsection{Resources and voluntary transfers}
+At an observed negotiation history let $c=(c_0,\ldots,c_T)\ge0$ be the sequence of available fiscal capacities, net of protected expenditures. There are $n$ creditors, with constant discount factors $q_i\in(0,1]$. The valuation of a payment $x_{it}\ge0$ to creditor $i$ is $V_i(x)=\sum_{t=0}^T q_i^t x_{it}$. Assume each unit of cash may be transferred at most once and unspent cash is not carried forward unless a storage instrument is explicitly introduced. Define
+\begin{equation}
+ \mathcal X(c)=\{x\ge0:\ \sum_i x_{it}\le c_t\ \text{for every }t\},\qquad
+ \F(c)=\{d\ge0:\ \exists x\in\mathcal X(c),\ V_i(x)\ge d_i\ \forall i\}.
+ \label{eq:set}
+\end{equation}
+Here $d_i$ is the value of creditor $i$'s rejection payoff, measured before the proposed exchange. It need not equal the original face value. The fiscal cash-flow menu is unrestricted within $\mathcal X(c)$; coupons, principal concessions and maturity changes within $T$ are simply descriptions of permissible transfers. The result is an outer bound on any more restrictive menu. Transfers from outside the fiscal envelope, including realizable collateral, new net funding, storage or intercreditor side payments, must be included if available. The examples below explicitly exclude costless such transfers; the exclusions are institutional assumptions, not mathematical necessities.
+
+Each separate creditor test is $d_i\le Z_i(c)$, where $Z_i(c)=\sum_t q_i^t c_t$. These are necessary but not generally sufficient. For $\lambda\in\R_+^n$ the support function of $\F(c)$ is
+\begin{equation}
+ h_c(\lambda)=\sum_{t=0}^T c_t\max_i\{\lambda_i q_i^t\}.
+ \label{eq:support}
+\end{equation}
+Indeed, each unit of capacity can be assigned to a creditor with the largest weighted value at that date. Since the achievable lower-bound set is compact, convex and downward closed in the nonnegative orthant, separation gives
+\begin{equation}
+ d\in\F(c)\quad\Longleftrightarrow\quad
+ \lambda\cdot d\le h_c(\lambda)\quad\text{for every }\lambda\ge0.
+ \label{eq:test}
+\end{equation}
+The set of value vectors that can be reached by dividing the dated budget is known in the fair-division literature as the individual pieces set. Dubins and Spanier~\cite{dubins} show that it is convex and compact, and Barbanel~\cite{barbanel} studies its geometry: the divisions on its efficient boundary give each piece to an agent whose weighted density is largest. Here the dates are the pieces and the factors $q_i^t$ are the densities, so \eqref{eq:support} and \eqref{eq:test} restate that description for a finite set of dates, with downward closure added. Gollier and Zeckhauser~\cite{gollier} characterize efficient allocations among agents with different discount factors when utility is concave. The test \eqref{eq:test} is therefore known; the results below start from it.
+
+Appendix~\ref{app:tree} gives the corresponding certificate on a scenario tree. In a local negotiation $\F(c)$ concerns creditor acceptance, not yet the sovereign's willingness to settle. Section~\ref{sec:game} adds the debtor's actual payoff from rejection and acceptance.
+
+\subsection{What individual valuations cannot identify}
+For two creditors $i,j$ with $q_i>q_j$, introduce relative valuation weights $u_t=(q_j/q_i)^t$. Define a finite measure on $[u_T,1]$ by
+\begin{equation}
+ \mu_c=\sum_{t=0}^T q_i^t c_t\,\delta_{u_t},\qquad
+ K_c(k)=\int (u-k)^+\,d\mu_c(u).
+ \label{eq:call}
+\end{equation}
+Here $\delta_{u}$ is a unit point mass, not a discount factor. The measure has mass $Z_i(c)$ and first moment $Z_j(c)$. The function $K_c$ is the integrated positive-part transform of the relative valuations. It measures the advantage of assigning a unit to the more impatient creditor when the relative valuation exceeds $k$.
+
+\begin{theorem}[Timing changes with unchanged individual present values]\label{thm:timing}
+Let $c,\tilde c\ge0$ be defined on the same finite date grid, and suppose $Z_i(c)=Z_i(\tilde c)>0$ for all modeled creditors.
+\begin{enumerate}
+\item[(i)] For a pair with distinct discount factors, the two-creditor feasible sets satisfy $\F_{ij}(c)\supseteq\F_{ij}(\tilde c)$ if and only if $K_c(k)\ge K_{\tilde c}(k)$ for all real $k$. Equivalently, the normalized measure $\mu_c/Z_i(c)$ dominates $\mu_{\tilde c}/Z_i(\tilde c)$ in convex order (it is at least as dispersed in the mean-preserving sense).
+\item[(ii)] If there are $m$ distinct discount factors and $T+1\le m$, matching their present values identifies the dated resource vector. If $T+1>m$, there exist strictly positive, different profiles with all $m$ present values equal. In that case the full joint feasible sets are different whenever $m\ge2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For a pair, with $\lambda_j>0$, set $k=\lambda_i/\lambda_j$. From \eqref{eq:support},
+\begin{equation}
+ h_c(\lambda_i,\lambda_j)
+ =\lambda_j\int\max(k,u)\,d\mu_c(u)
+ =\lambda_j\{kZ_i(c)+K_c(k)\}.
+ \label{eq:pair-support}
+\end{equation}
+When $\lambda_j=0$ the support is $\lambda_i Z_i(c)$, equal in both profiles. The support characterization proves (i): negative thresholds and thresholds above one add no restriction because mass and first moments match. The usual convex-order equivalence also follows directly: every piecewise-linear convex function is an affine function plus a nonnegative linear combination of positive parts; on the finite support every convex function has the same values as a convex piecewise-linear interpolant.
+
+For (ii), matching present values says the polynomial $P_\Delta(z)=\sum_{t=0}^T(c_t-\tilde c_t)z^t$ vanishes at the $m$ distinct $q_i$. A nonzero polynomial of degree at most $T$ cannot have more than $T$ distinct roots. Conversely, for $T\ge m$ take the coefficients of $\prod_{k=1}^m(z-q_k)$, padded with zeros, as a nonzero perturbation of a strictly positive profile. A sufficiently small perturbation leaves every capacity strictly positive. Finally, for any distinct pair, equality of feasible sets would force identical positive-part transforms by \eqref{eq:pair-support}, hence identical capacities. This proves (ii).
+\end{proof}
+
+\begin{corollary}[Incomparability after matching a third valuation]\label{cor:crossing}
+Under the assumptions of Theorem~\ref{thm:timing}, if $c\ne\tilde c$ and at least three modeled discount factors are distinct, then for every pair with distinct factors neither $\F_{ij}(c)$ nor $\F_{ij}(\tilde c)$ contains the other. In particular, the full joint feasible sets are incomparable. There exist reservation vectors that become infeasible, and others that become feasible, with no change in any of the individual present values.
+\end{corollary}
+\begin{proof}
+Choose a third factor $q_\ell\notin\{q_i,q_j\}$ and put $\gamma=\log(q_\ell/q_i)/\log(q_j/q_i)$. Thus $\gamma\notin\{0,1\}$ and
+\[
+ \int u^\gamma\,d\mu_c=Z_\ell(c)=Z_\ell(\tilde c)=\int u^\gamma\,d\mu_{\tilde c}.
+\]
+The function $u^\gamma$ is strictly convex or strictly concave on the compact positive interval. Take $\phi(u)=u^\gamma$ in the convex case and $\phi(u)=-u^\gamma$ otherwise. Then $\phi''>0$. For $u\in[u_T,1]$,
+\[
+ \phi(u)=\phi(u_T)+\phi'(u_T)(u-u_T)+\int_{u_T}^1\phi''(k)(u-k)^+\,dk.
+\]
+Equal mass, first moment and $\phi$-integrals give $\int\phi''(k)[K_c(k)-K_{\tilde c}(k)]\,dk=0$. If one transform were everywhere at least the other and strictly greater anywhere, continuity and strict positivity of $\phi''$ would make the integral strictly positive. Hence dominance would require equality of the transforms everywhere. Their slope jumps recover each mass at the distinct $u_t$, so equality would imply $c=\tilde c$. This contradiction shows that the transform difference takes both signs. Theorem~\ref{thm:timing}(i) then proves incomparability. A pairwise set is exactly the projection of the full set onto that pair: the remaining creditors can be assigned zero. Consequently full-set inclusion would imply pairwise inclusion, which is impossible.
+
+\end{proof}
+
+The result does not mean every timing change causes default at every debt level. It is an identification result: even knowing all creditors' separate valuations, a planner generally cannot infer joint feasibility. For two creditors the sign can be ordered; for three or more, imposing more matched valuations eliminates even that uniform ranking. When all discount factors coincide, by contrast, the exact test is $\sum_i d_i\le Z_1(c)$; dated cash values can be divided without any valuation trade-off. A single creditor or a fully consolidated transferable claim also lacks this particular conflict. Theorem~\ref{thm:timing} does not assert that secondary-market consolidation is impossible.
+
+\subsection{Exact examples}
+Consider two creditors $P$ and $I$, with $q_P=1$ and $q_I=q=1/2$. Two possible cash profiles, labeled $A$ and $B$, have the same two individual present values:
+\begin{table}[htbp]\centering
+\caption{Two timing profiles with identical individual valuations.}
+\begin{tabular}{lrrrrr}\toprule
+Profile & Date 0 & Date 1 & Date 2 & $Z_P$ & $Z_I$\\\midrule
+$A$ & 1 & 0 & 2 & 3 & $3/2$\\
+$B$ & 0 & 3 & 0 & 3 & $3/2$\\\bottomrule\end{tabular}
+\label{tab:two}
+\end{table}
+Let $f_s(z)$ denote the least nominal fiscal payment needed to give creditor $I$ value $z$ in profile $s$. Assign the earliest available cash first: a discounted unit costs less when it is transferred earlier. More formally, swapping a fixed amount of discounted recovery from a later used date to an earlier unused date weakly decreases its nominal cost. Therefore
+\begin{equation}
+ f_A(z)=\begin{cases}z,&0\le z\le1,\\4z-3,&1\le z\le3/2,\end{cases}
+ \qquad f_B(z)=2z\quad(0\le z\le3/2).
+ \label{eq:costs}
+\end{equation}
+The joint frontier is $d_P\le3-f_s(d_I)$, since the remainder of the budget can be allocated to $P$. At the reservation vector $(d_P,d_I)=(3/4,5/4)$, profile $A$ requires $11/4$ units and profile $B$ requires $13/4$. Thus $A$ permits agreement but $B$ does not. Both separate creditor tests pass in both profiles. Profile $B$ concentrates the relative weights at $1/2$, whereas profile $A$ spreads them between $1$ and $1/4$ with the same mean, so Theorem~\ref{thm:timing}(i) also proves the inclusion for all reservation vectors. The labels describe timings, not aggregate prosperity.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.83\linewidth,height=5.8cm,xmin=0,xmax=1.59,ymin=0,ymax=3.17,axis lines=left,xlabel={Impatient creditor's reservation value $d_I$},ylabel={Patient creditor's feasible value $d_P$},xtick={0,0.5,1,1.25,1.5},xticklabels={$0$,$1/2$,$1$,$5/4$,$3/2$},ytick={0,.5,.75,1,2,3},yticklabels={$0$,$1/2$,$3/4$,$1$,$2$,$3$},tick label style={font=\small},legend style={font=\small,draw=none,at={(.03,.04)},anchor=south west},grid=major,grid style={gray!12}]
+\addplot[accent,very thick] coordinates {(0,3)(1,2)(1.5,0)};\addlegendentry{Profile $A$}
+\addplot[gray!90,thick,dashed] coordinates {(0,3)(1.5,0)};\addlegendentry{Profile $B$}
+\addplot[only marks,mark=*,mark size=2.5pt,black,forget plot] coordinates {(1.25,.75)};
+\end{axis}
+\end{tikzpicture}
+\caption{The same reservation vector (dot) is feasible under $A$ but not $B$. Individual present-value totals are identical. Feasibility lies below the corresponding line.}\label{fig:local}
+\end{figure}
+
+For three creditors with factors $1,1/2,1/4$, choose $c=(0,7,0,8)$ and $\tilde c=(1,0,14,0)$. The present values are respectively $15$, $9/2$, $15/8$ in both profiles. Their difference is the coefficient vector of $8(z-1)(z-1/2)(z-1/4)$. For the first two creditors, $K_c(3/4)=0<1/4=K_{\tilde c}(3/4)$, while $K_c(3/8)=7/8>5/8=K_{\tilde c}(3/8)$. Thus the joint frontiers cross. Corollary~\ref{cor:crossing} proves the same incomparability for every pair, not just the illustrated one. A policymaker using a set of three PV tests therefore cannot choose a uniformly superior timing profile on that basis alone.
+
+
+\subsection{When creditor trading removes the limit}\label{sec:trading}
+Segmentation is the first economic caveat. A patient creditor may be willing to absorb a delayed claim, but it needs both an enforceable transfer agreement and liquid funds at the negotiation date. Permission to resell debt alone ensures neither. To quantify this distinction for at least two creditors, let $P$ have the largest discount factor and let $W\ge0$ be its own date-zero liquidity, outside the sovereign's fiscal envelope. Suppose $P$ can make irrevocable contemporaneous transfers $y_i\ge0$ to creditors $i\ne P$, with $\sum_{i\ne P}y_i\le W$, in exchange for their consent to the proposed settlement. All creditors accept at their reservation values. Creditor $P$ must receive fiscal value at least $d_P+\sum_{i\ne P}y_i$; the others require fiscal value plus their transfer at least $d_i$. No residual enforcement right survives an accepted buyout, and $P$ values its liquidity at par. This is a specified clearing technology, not an assertion about equilibrium market prices for transferable claims.
+
+\begin{proposition}[Exact consolidation liquidity]\label{prop:trade}
+Under this technology voluntary agreement is possible if and only if
+\begin{equation}
+ \lambda\cdot d\le h_c(\lambda)+W\,\tau(\lambda)\quad\forall\lambda\ge0,
+ \qquad \tau(\lambda)=\max\{0,\max_{i\ne P}(\lambda_i-\lambda_P)\}.
+ \label{eq:trade}
+\end{equation}
+Unlimited liquid transfers eliminate the heterogeneous-valuation restriction exactly when $\sum_i d_i\le Z_P(c)$. When this condition holds, the minimum necessary liquidity is
+\begin{equation}
+ W_{\min}=\max\left\{0,\sup_{\lambda\ge0:\,\tau(\lambda)>0}
+ \frac{\lambda\cdot d-h_c(\lambda)}{\tau(\lambda)}\right\}.
+ \label{eq:trade-min}
+\end{equation}
+If $\sum_i d_i>Z_P(c)$, no amount of such intercreditor liquidity restores agreement.
+\end{proposition}
+\begin{proof}
+For the net creditor recoveries the fiscal and transfer decisions are independent convex compact sets; their weighted support values add. Each unit transferred by $P$ to $i$ changes weighted value by $\lambda_i-\lambda_P$, so the support of the transfer set is $W\tau(\lambda)$. Separation on the downward extension of the net recovery set proves \eqref{eq:trade}; the downward extension is closed as the sum of a compact set and the closed negative orthant. Adding individual recovery inequalities cancels side payments and gives $\sum_i d_i\le\sum_i V_i(x)\le Z_P(c)$. Conversely if that bound holds and $W\ge\sum_{i\ne P}d_i$, pay every other creditor its reservation in cash and allocate sufficient fiscal resources to $P$. It recovers its outlay plus $d_P$. For $\tau=0$, $\lambda_P$ is maximal, and $h_c(\lambda)=\lambda_P Z_P(c)$, so those tests already pass under the sum condition. Dividing the remaining inequalities gives \eqref{eq:trade-min}; the sufficient buyout bounds the supremum, and the weak inequalities hold at the infimum.
+\end{proof}
+
+The sum condition uses the largest discount factor, corresponding to the lowest valuation yield. If buyout prices exceed reservations, rights cannot be transferred or the patient lender cannot prefinance cash, this result does not apply without modification. Cross-class claim assignments, side payments, storage and external refinancing are different technologies. In a model with them, replace the fiscal allocation set by the appropriate enlarged set. In particular, restricted official claims alongside traded bonds are a possible setting for segmentation, not a presumption that every official claim is nonassignable or that official lenders have identical preferences. The institutional relevance is discussed in Section~\ref{sec:diagnostic}.
+
+\section{Repeated shocks and sequential participation}\label{sec:sequential}
+A first shock leaves a sovereign negotiating at a root, before the realization of a second shock. At the root there is no current service cash. Future histories $s$ occur with probabilities $p_s>0$, $\sum_s p_s=1$, and are observed before payment. Conditional on a history the dated capacity sequence $c_s$ is known. This two-stage information structure is sufficient for the exact results; more general trees are considered in Appendix~\ref{app:tree}. Creditor $P$ values all dates equally, whereas creditor $I$ has $q\in(0,1)$ and discounts the interval from root to history by $q$. Define $N_s=\sum_t c_{st}$ and $J_s=\sum_t q^t c_{st}$. The function $f_s(z)$ generalizes \eqref{eq:costs}: it is the minimum nominal cash needed to deliver $z\in[0,J_s]$ to $I$. It is continuous, increasing, convex and piecewise linear, with slopes $q^{-t}$ on the positive-capacity dates in increasing order of $t$.
+
+Suppose the root claims require value $h$ for $P$ and $q\bar d$ for $I$, with $\bar d=\sum_s p_s d_s$, and that $I$'s retained right at each history is $d_s\in[0,J_s]$. At this point the calculation compares two feasible sets; it does not assume a rejected offer itself destroys social surplus. If $P$ has only a root test and $I$ retains its local right, the maximum root value deliverable to $P$ is
+\begin{equation}
+ H_{\mathrm{renew}}=\sum_s p_s[N_s-f_s(d_s)].
+ \label{eq:renew}
+\end{equation}
+If enforceable commitment at the root removes $I$'s local test, the corresponding ceiling is
+\begin{equation}
+ H_{\mathrm{pool}}=\sum_s p_s N_s-\min_{\substack{0\le z_s\le J_s\\\sum_s p_s z_s=\bar d}}\sum_s p_s f_s(z_s).
+ \label{eq:pool}
+\end{equation}
+In the first case the least-cost allocation to $I$ in every history attains the root requirement exactly; in the second, averaging recoveries is permissible. The pooled feasible set contains the renewed one, so $H_{\mathrm{pool}}\ge H_{\mathrm{renew}}$. At interior $d_s$, equality holds if and only if the $\partial f_s(d_s)$ intersect: the convex minimization has a common multiplier on the average recovery constraint. Necessity and sufficiency follow from the usual subgradient condition, or directly by shifting a small probability-weighted recovery from a costly history to a cheaper one. This is the limited-commitment pooling wedge, expressed in nominal resource units, and not an independent novelty claim.
+
+Using Table~\ref{tab:two}, equal probabilities and $d_A=d_B=5/4$, the renewed ceiling is $[3-2+3-5/2]/2=3/4$. The pooled minimum cost is two: choose $z_A=1,z_B=3/2$. Its optimality follows by filling the cheapest marginal segments in order (cost one in $A$, two in $B$, four for the remaining segment in $A$). Hence $H_{\mathrm{pool}}=1$ and the wedge is $1/4$. The root reservation $h=7/8$ lies between these ceilings. If only profile $A$ occurred, $P$ could receive one; if only $B$ occurred, it could receive $1/2$, below $h$. Thus the example does \emph{not} say that each isolated history can meet every root reservation as if it were deterministic. It says that the local $I$ constraints can each be met, the pooled root tests pass, but their combination with the root $P$ test fails. Section~\ref{sec:local} provides the stronger, purely local timing comparison without this inherited root-test distinction.
+
+\subsection{The issuance implication of the same frontier}
+Consider fixed funding shares $\alpha_i>0$ with $\sum_i\alpha_i=1$. Let $L$ be total proceeds issued at the root. If the first future history occurs one period later and creditor $i$ discounts that period by $q_i$, the promised local recovery scale needed for state-independent competitive pricing is $a_i L$ with $a_i=\alpha_i/q_i$. The root recovery requirement is $\alpha_i L$. A state-independent secured right of value $a_i L$ is one way to implement this pricing relation; the settlement game in Section~\ref{sec:game} specifies it explicitly. We distinguish no-enforcement issuance from the amount the market may fund when enforcement is possible.
+
+\begin{theorem}[Exact financing ceilings under renewed acceptance]\label{thm:finance}
+Suppose each creditor's local acceptance threshold is $a_iL$ and every local negotiation must admit a voluntary settlement. Assume fixed, exogenous capacity profiles, and no other constraints on transfers or issuance. The maximum no-enforcement proceeds permitted by creditor acceptance are
+\begin{equation}
+ \boxed{L_{\mathrm{all}}=\min_s\inf_{\lambda\ge0,\ \lambda\cdot a>0}
+ \frac{h_{c_s}(\lambda)}{\lambda\cdot a}.}
+ \label{eq:issuance}
+\end{equation}
+For two creditors $P,I$ as above, if only $I$ renews its local test and $P$ requires $a_PL$ at the root, the corresponding ceiling is the largest $L\ge0$ satisfying
+\begin{equation}
+ a_IL\le\min_s J_s,\qquad a_PL+\sum_s p_sf_s(a_IL)\le\sum_s p_s N_s.
+ \label{eq:one-renew}
+\end{equation}
+Under fully binding root commitment it is the largest $L\ge0$ satisfying
+\begin{equation}
+ \begin{split}
+ a_IL&\le\sum_s p_sJ_s,\\
+ a_PL+\min_{\substack{0\le z_s\le J_s\\\sum_s p_sz_s=a_IL}}\sum_s p_sf_s(z_s)&\le\sum_s p_s N_s.
+ \end{split}\label{eq:root-only}
+\end{equation}
+Denote these two ceilings by $L_{\mathrm{one}}$ and $L_{\mathrm{root}}$. Then $L_{\mathrm{all}}\le L_{\mathrm{one}}\le L_{\mathrm{root}}$. These are resource and creditor-participation limits; to be implemented voluntarily the sovereign must also prefer the allocation to rejection.
+\end{theorem}
+\begin{proof}
+Substitute $d=aL$ into \eqref{eq:test}, intersect the resulting inequalities across histories, and divide by the positive coefficient on $L$. Downward closure makes the set of feasible proceeds an interval containing zero, and compactness gives attainment at the finite ceiling. Equation~\eqref{eq:one-renew} follows from \eqref{eq:renew} with $d_s=a_IL$ and $h=a_PL$. Equation~\eqref{eq:root-only} follows from \eqref{eq:pool}; its mean constraint is attainable precisely when $a_IL\le\sum_s p_sJ_s$. All local tests imply the corresponding root tests, so removing local tests enlarges the feasible set. The largest values exist by compactness of the finite cash-flow allocation polytope.\end{proof}
+
+If individual present values are used alone, the ceiling would be $\min_{s,i}Z_i(c_s)/a_i$. It is an upper bound on $L_{\mathrm{all}}$, not an exact limit. Likewise, extending the horizon, adding net resources or weakening rights changes the right-hand side of \eqref{eq:issuance}. If productive investment increases $c_s$ to $c_s(L)$, the exact condition becomes $L(\lambda\cdot a)\le h_{c_s(L)}(\lambda)$ for all $s,\lambda$. When each capacity is concave in $L$, these inequalities define a convex feasible interval containing zero, assuming nonnegative baseline capacities. In general its endpoint must be solved as an endogenous resource limit, and need not be finite.
+
+\subsection{An exact financing example}
+Take Table~\ref{tab:two} with equally probable profiles and equal funding shares. Thus $a_P=1/2$, $a_I=1$. For all local tests, the limit in profile $A$ solves $L/2+f_A(L)=3$, giving $4/3$; the limit in $B$ solves $L/2+2L=3$, giving $6/5$. Hence $L_{\mathrm{all}}=6/5$. The one-renewal condition for $1<L\le3/2$ is $L/2+(4L-3+2L)/2\le3$, so $L_{\mathrm{one}}=9/7$. Under pooling, the minimum average cost for $I$ is
+\[
+ g(L)=\begin{cases}L,&0\le L\le1/2,\\2L-1/2,&1/2\le L\le5/4,\\4L-3,&5/4\le L\le3/2.\end{cases}
+\]
+This follows by filling the three marginal segments in increasing cost order, with probability-weighted lengths $1/2,3/4,1/4$. Solving $L/2+g(L)\le3$ gives $L_{\mathrm{root}}=4/3$. The separate-creditor ceiling is $3/2$, larger than all three exact joint limits. Table~\ref{tab:limits} collects the results. They are exact ceilings for the specified requirements, not necessarily market-equilibrium lending limits under each different legal regime.
+
+\begin{table}[htbp]\centering
+\caption{The same timing profiles yield different joint issuance ceilings.}
+\begin{tabularx}{\linewidth}{X r}\toprule
+Constraint imposed & Maximum proceeds\\\midrule
+Both creditors renew at each history & $6/5$\\
+Only $I$ renews; $P$ evaluated at root & $9/7$\\
+Both creditors commit at root & $4/3$\\
+Separate creditor present-value tests only (upper bound) & $3/2$\\\bottomrule\end{tabularx}\label{tab:limits}
+\end{table}
+
+Funding composition matters. For a patient share $\alpha\in(0,1)$ the local requirements become $\alpha L$ and $2(1-\alpha)L$. By Theorem~\ref{thm:timing}(i), profile $B$ is the binding one. Its resource constraint is $(4-3\alpha)L\le3$, so the exact all-renewal ceiling is $3/(4-3\alpha)$, increasing with the patient funding share. If patient finance is unlimited and both lenders' rights can be freely reallocated, the sovereign may avoid this specific heterogeneous-creditor constraint. A fixed mix represents segmented funding or restricted creditor composition; its optimal redesign is a separate choice, not an impossibility theorem for an unconstrained issuer.
+
+\paragraph{Limited trading and the same issuance example.} In profile $B$ all fiscal cash is at date 1. With equal funding shares and a date-zero side payment $y\in[0,\min(W,L)]$ from $P$ to $I$, the two fiscal requirements cost $L/2+y$ and $2(L-y)$ in nominal units. Hence their sum is $5L/2-y$. A transfer greater than $L$ cannot help, because it overpays $I$ and increases $P$'s required recovery. For $0\le L\le3/2$ the exact liquidity threshold is $(5L/2-3)^+$, attainable by the smallest such $y$. Since $\mathcal F_A$ contains $\mathcal F_B$, it continues to do so after the same transfer technology is added. The all-renewal ceiling, on the issue domain $[0,3/2]$, therefore becomes
+\[
+ \min\left\{\frac32,\frac{2(3+W)}5\right\}.
+\]
+Zero liquidity recovers $6/5$, while $W=3/4$ is sufficient and necessary to support the full issue domain. Without that issue cap, full consolidation supports $L\le2$ by the sum condition, not arbitrarily large issuance. The effect of transfer restrictions on welfare also requires specifying the cost of the funding technology; the settlement example below isolates the segmented case $W=0$.
+
+\section{Rejection payoffs and optimal borrowing}\label{sec:game}
+\subsection{A settlement protocol}
+We now close the model using the same local frontiers and funding shares, not a separate one-creditor example. At the root after the first disruption, a sovereign issues proceeds $L\in[0,\bar L]$. The funding shares are fixed. The second history is observed before bargaining. The sovereign obtains gross domestic benefit $\mathcal B(L)$ from the uses of proceeds, with $\mathcal B(0)=0$; for the baseline, service capacities are independent of $L$. It values service cash at the patient creditor's rate ($q_P=1$).
+
+Each creditor has a secured enforcement right with value $a_i L$ at the observed history, backed by a distinct asset or contractual recovery mechanism; the issue domain $\bar L$ is limited by the ability to support those rights. The following protocol specifies the full continuation payoffs:
+\begin{enumerate}
+\item The sovereign makes a take-it-or-leave-it proposal of fiscal transfers. Creditors respond in a specified order; the first veto ends bargaining. If all creditors accept, all enforcement rights are extinguished and the agreed transfers are executed. At an indifferent decision, a creditor accepts. Backward induction therefore implements exactly the proposals that meet every creditor's reservation value. A creditor evaluates the offer by its own discounted value.
+\item If the sovereign declines to offer or any creditor rejects, an exclusive collective enforcement procedure terminates the claims. Each creditor receives exactly its secured value $a_iL$, from the nonfiscal recovery mechanisms. There are no additional fiscal payments or subsequent recoveries on the extinguished claims. The sovereign incurs a loss $D_s(L)+\chi$, where $D_s(L)\ge0$ is the sovereign's shadow value of assets or rights surrendered and $\chi\ge0$ is an additional domestic disruption cost for positive debt. No enforcement occurs at $L=0$.
+\item The enforcement route cannot be replicated without the specified loss. For example, realizing a nonassignable operating right may require termination or a costly legal procedure; it need not be possible to hand it over as ordinary cash. If consensual realization at the same cost is possible, it belongs to the enforcement-cost regime as well. If a cheaper consensual asset transfer is possible, include it in the menu and recompute the frontier. There is no costless side-payment or new outside financing after the shock. The model does not assert that all sovereign assets or creditors are subject to these rules.
+\end{enumerate}
+
+Thus rejection is a real alternative, not a haircut ratio. The collective rule also specifies what happens to the other creditor when one rejects: both secured recoveries are paid and neither receives fiscal cash on top. This is one coherent bargaining environment, not a conclusion of unrestricted strategic renegotiation. Cross-default and acceleration clauses can couple claims and make collective failure a relevant benchmark \cite{imf2020}. Such clauses do not themselves guarantee joint liquidation or the precise recoveries assumed here; the independent-rights alternative below does not rely on a collective trigger. The payoffs can be implemented by a contract that provides the relevant triggers and exclusive settlement; whether such rights are enforceable is an assumption. If either can independently enforce and simultaneously retain a claim on fiscal cash, the rejection payoffs must be recalculated.
+
+Competition among lenders within each segmented class is risk neutral with the respective discount factor, and the interval between issuance and the history is one period. A successful proposal can pay exactly each reservation value: any excess recovery can be removed by reducing that creditor's payments. Under the sovereign's cost-minimizing offer, every creditor therefore receives $a_iL$ in its own valuation units, whether by agreement or enforcement. The issue value to creditor $i$ is $q_i a_iL=\alpha_i L$, exactly covering its advance. This gives competitive pricing under the stated fixed mix; it does not assume common creditor discount rates or equate expected nominal transfers with proceeds. A competitive equilibrium with freely traded claims across heterogeneous classes would need a model of trading and lender wealth, which is not imposed here.
+
+Let $C_s(L)$ be the minimum domestic cost of a voluntary fiscal agreement. With $q_P=1$ and two creditors, it equals
+\begin{equation}
+ C_s(L)=a_PL+f_s(a_IL)
+ \quad\text{if }a_IL\le J_s\text{ and }a_PL+f_s(a_IL)\le N_s,
+ \label{eq:agreement-cost}
+\end{equation}
+with $C_s(L)=+\infty$ otherwise. This follows from the same earliest-affordable transfer argument as \eqref{eq:costs}; it is the domestic cost of meeting both creditors, not their combined present value in an artificially common numeraire. With more creditors the analogous minimum-cost program is linear. The sovereign can choose enforcement if it is less costly even when an acceptable fiscal agreement exists. To isolate infeasibility-induced enforcement, assume $D_s(L)\ge C_s(L)$ whenever the latter is finite. We will check that inequality explicitly in the example. The sovereign weakly prefers a feasible agreement to enforcement, strictly if $\chi>0$ or the inequality is strict; at equality choose agreement.
+
+\begin{theorem}[Optimal borrowing from the same joint frontier]\label{thm:welfare}
+In the protocol above let $\mathcal D(L)=\{s:aL\notin\F(c_s)\}$, and $\pi(L)=\sum_{s\in\mathcal D(L)}p_s$. Suppose $\mathcal B$ and $D_s$ are continuous on the compact issue domain and $D_s$ weakly exceeds the cost of agreement wherever agreement is feasible. Then the sovereign's attainable net welfare is
+\begin{equation}
+ \boxed{U_\chi(L)=\mathcal B(L)-\sum_{s\notin\mathcal D(L)}p_s C_s(L)
+ -\sum_{s\in\mathcal D(L)}p_sD_s(L)-\chi\pi(L).}
+ \label{eq:welfare}
+\end{equation}
+A maximizer exists. Define $\ell=\min(\bar L,L_{\mathrm{all}})$, and let $U_{\mathrm{safe}}=\max_{0\le L\le\ell}U_0(L)$. If $\ell<\bar L$, set
+\begin{equation}
+ \chi^*=\sup_{\ell<L\le\bar L}\frac{U_0(L)-U_{\mathrm{safe}}}{\pi(L)}.
+ \label{eq:chi}
+\end{equation}
+A safe issue is globally optimal if $\chi\ge\chi^*$; if $\chi>\chi^*$, every risky issue is strictly inferior. If $0\le\chi<\chi^*$, every safe issue is strictly inferior to some risky issue. At equality there may be a tie. If all feasible issues are safe, only the safe maximization is needed.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:finance} determines which histories admit an agreement. At those histories the minimum cost is attained by fiscal transfers delivering exactly the reservation values; the assumed comparison with rejection costs makes this offer optimal for the sovereign. In other histories no voluntary fiscal agreement satisfies all creditors, so rejection is unavoidable under the specified menu. This proves \eqref{eq:welfare}. For each state its feasible issue region is a closed interval starting at zero. The function $C_s$ is continuous on that interval by \eqref{eq:agreement-cost}, and the switch to $D_s+\chi$ above its endpoint weakly increases cost. For the analogous linear minimum-cost program with more creditors, the finite value function along the feasible ray is continuous and piecewise linear, by its polyhedral epigraph. Hence state cost is lower semicontinuous, so $U_\chi$ is upper semicontinuous on the compact domain and attains its maximum. The same argument applies to the compact safe region. For $L>\ell$, some state is infeasible and $\pi(L)>0$. Rearranging $U_\chi(L)\le U_{\mathrm{safe}}$ gives the condition in \eqref{eq:chi}. Taking the supremum proves all comparisons. The supremum is finite since there are finitely many strictly positive probabilities and all finite costs are bounded on the compact domain.\end{proof}
+
+This theorem uses the same $\F(c_s)$ as Theorems~\ref{thm:timing} and \ref{thm:finance}. It does not claim that the pooling wedge by itself measures welfare. The wedge affects the feasible financing regions, whereas the rejection protocol determines what is actually lost when a boundary is crossed. Without a rejection cost or a difference in the domestic cost of the alternative recovery, an infeasibility certificate alone cannot establish a welfare loss. Likewise, when the sovereign's own participation constraint fails before creditor acceptance fails, the true no-enforcement region is smaller. A more general model replaces $C_s$ by $\min\{C_s,D_s+\chi\}$, with creditor break-even recalculated if bargaining changes recoveries.
+
+When all states are feasible and $\mathcal B$ is strictly concave, $C_s$ is convex, so welfare is strictly concave on the safe interval. Interior safe borrowing equates $\mathcal B'(L)$ to the marginal expected cash cost (with one-sided derivatives at a kink); a safe optimum may be zero, interior, or at the ceiling. With enforcement, global welfare need not be concave. It is incorrect to impose a single first-order condition across enforcement boundaries. Theorem~\ref{thm:welfare} makes the comparison globally. For example, if $D_s(L)\ge L$ whenever enforcement occurs, any successful fiscal transfer costs at least $\sum_i a_iL\ge L$, because each creditor's discount factors are at most one. Thus $\mathcal B'(0)\le1$ for strictly concave $\mathcal B$ is sufficient for zero borrowing to be uniquely optimal. A productive project with a sufficiently large benefit can instead justify positive or risky borrowing. No unconditional result that debt is always harmful follows.
+
+\subsection{Independent enforcement}\label{sec:independent}
+The collective rule is not needed for the acceptance frontier. To see whether its welfare implication survives, consider a different settlement protocol. Each creditor may independently enforce a distinct nonfiscal right, receiving the same local value $a_iL$ whether it settles or enforces. If it enforces, its claim is extinguished; the sovereign incurs asset loss $D_{is}(L)$. Other creditors' capacities, rights and payments are unaffected. The sovereign may offer unconditional settlements to any subset $J$ of creditors. Each included creditor compares its offer with its own independent rejection value; each excluded creditor enforces. The disruption cost $\chi$ is incurred once in a history with any enforcement, regardless of the number of enforcing creditors. There is no disruption cost at zero debt. This models a common disruption from enforcement, not a claim that all enforcement costs are fixed or shared.
+
+Let $C_s^J(L)$ be the minimum domestic fiscal cost of satisfying the reservations of the creditors in $J$ using the same budget $c_s$. Define $C_s^\varnothing=0$ and $C_s^J=+\infty$ if the subset's reservations are infeasible. With $\mathcal I$ the full creditor index set, the exact continuation cost is
+\begin{equation}
+ \mathcal C^{\rm ind}_s(L;\chi)=
+ \min_{J\subseteq\mathcal I}\left\{ C_s^J(L)+\sum_{i\notin J}D_{is}(L)
+ +\chi\,\mathbf 1_{\{J\ne\mathcal I,\ L>0\}}\right\}.
+ \label{eq:ind}
+\end{equation}
+The sovereign chooses the subset and its least-cost offer, and each creditor accepts iff its own reservation is met. The rule is implementable because an individual refusal does not change the promised transfers to others. The outside recoveries are separate from the fiscal budget and do not duplicate fiscal claims. Competitive issuance prices remain $q_i a_iL=\alpha_iL$: the same creditor receives its reserved value by either route. If the assets seized by one creditor reduce the others' payoffs or fiscal capacities, \eqref{eq:ind} must be recomputed with subset-dependent rights and budgets.
+
+\begin{proposition}[Robustness to selective enforcement]\label{prop:ind}
+Suppose the $D_{is}$ are continuous and, wherever full agreement is feasible, its cost is no larger than the cost of any partial agreement before disruption. Then the no-enforcement ceiling remains $L_{\rm all}$, and the welfare threshold \eqref{eq:chi} applies to the independent protocol with its own $U_0=\mathcal B-\sum_s p_s\mathcal C_s^{\rm ind}(L;0)$. Its disruption probability is the same $\pi(L)$ as under collective enforcement, with agreement preferred at ties. If collective enforcement's asset loss is $\sum_i D_{is}$, the independent protocol weakly improves sovereign welfare at every $L$ and leaves welfare on the safe interval unchanged.
+\end{proposition}
+\begin{proof}
+Full acceptance requires exactly $aL\in\mathcal F(c_s)$ under either protocol. The dominance assumption ensures full agreement is chosen when available; otherwise every feasible subset is proper, so the common disruption cost enters once. Each subset's cost program is continuous and piecewise linear on its closed feasible ray interval and lower semicontinuous when extended by infinity. A finite minimum of these extended costs plus continuous losses and the nonnegative disruption term is lower semicontinuous. Welfare is therefore upper semicontinuous and attains a maximum on the compact issue domain. The threshold proof of Theorem~\ref{thm:welfare} applies without a continuity assumption on the minimum proper-subset cost. The independent menu includes both all-creditor agreement and enforcement of every claim, the two collective alternatives. Its minimum cannot exceed the collective cost. On the safe interval both choose full agreement, so the costs coincide.
+\end{proof}
+If full settlement is not cheapest, the sovereign can deliberately enforce some claims even below $L_{\rm all}$. In that case \eqref{eq:ind} still computes the domestic continuation payoff, but the no-enforcement welfare region may be smaller than the acceptance region. The fixed common disruption cost assumption matters for the threshold formula; class-specific costs can instead be included in the sum over excluded creditors.
+
+\subsection{A strict welfare example using the same timing profiles}\label{sec:strict}
+Maintain Table~\ref{tab:two}, equal probabilities, equal funding shares and issue domain $[0,3/2]$. The secured rights are $L/2$ and $L$. Choose domestic asset losses
+\[
+ D_{Ps}(L)=\frac35 L,\qquad D_{Is}(L)=\frac{11}{5}L,
+ \qquad \mathcal B(L)=12L-2L^2.
+\]
+These are mathematical primitives, not estimates. Each creditor's asset loss to the sovereign exceeds the cost of satisfying it alone wherever that is feasible: $3L/5>L/2$ and $11L/5>f_s(L)$ for $L>0$, since $f_A(L)\le2L=f_B(L)$ on the issue domain. The full agreement cost is $L/2+f_s(L)$ whenever feasible. Consequently full agreement is strictly cheaper than collective enforcement or any partial settlement before disruption, even in profile $B$ at its ceiling. This is not an indifference-based mechanism. The competitive issue price is unchanged and the market cap remains the exogenous secured-right domain $3/2$. The no-enforcement ceiling is $6/5$; $A$ alone permits full agreement up to $4/3$.
+
+In the collective protocol the enforcement cost before disruption is $14L/5$ in either profile. Under independent enforcement, above a profile's full-settlement ceiling, settling only $I$ and letting $P$ enforce is strictly cheaper than settling only $P$ or enforcing both. In $B$ these three costs before disruption are $13L/5$, $27L/10$ and $14L/5$. In $A$, the first is $23L/5-3$ for $L>4/3$, strictly below $27L/10$ on the entire issue domain. Thus the complete state costs before disruption are
+\begin{equation}
+\begin{array}{c|c|c|c}
+ & \text{Full agreement, if feasible} & \text{Collective otherwise} & \text{Independent otherwise}\\\hline
+ A & L/2+f_A(L) & 14L/5 & 23L/5-3\\
+ B & 5L/2 & 14L/5 & 13L/5
+\end{array}
+\label{eq:state-costs}
+\end{equation}
+Within every open borrowing region the derivative of $\mathcal B$ is larger than the marginal expected cost (at $L\le3/2$, $\mathcal B'\ge6$, while all state cost slopes are at most $23/5$). Disruption probability is constant in each region. Every maximizer is therefore among $6/5$, $4/3$ and $3/2$; the safe-region maximum is at $6/5$, not at zero or the kink at one. Table~\ref{tab:strict} reports exact welfare values before any disruption cost, using the respective agreement/enforcement rule at the boundary itself.
+\begin{table}[htbp]\centering
+\caption{Strict example: welfare and enforcement probability at candidate issues.}
+\begin{tabular}{lrrr}\toprule
+ Issue $L$ & Collective $U_0$ & Independent $U_0$ & $\pi(L)$\\\midrule
+ $6/5$ & $441/50$ & $441/50$ & $0$\\
+ $4/3$ & $817/90$ & $829/90$ & $1/2$\\
+ $3/2$ & $93/10$ & $48/5$ & $1$\\\bottomrule\end{tabular}\label{tab:strict}
+\end{table}
+Subtracting $\chi\pi(L)$ in each column gives all global optima. In particular the safe-optimal disruption thresholds are
+\begin{equation}
+ \chi^*_{\rm coll}=\max\{116/225,12/25\}=116/225,\qquad
+ \chi^*_{\rm ind}=\max\{176/225,39/50\}=176/225.
+ \label{eq:strict-threshold}
+\end{equation}
+The strict increase of the threshold under independent enforcement reflects the lower cost of risky debt when selective settlement is available. With $\chi=3/5$, the collective optimum is $L=6/5$, with welfare $441/50=8.82$. Under independent enforcement, $L=3/2$ uniquely maximizes welfare at $9$, compared with $829/90-3/10=401/45$ at $4/3$ and $441/50$ at the safe limit. With $\chi=1$, safe borrowing uniquely maximizes welfare under both protocols. With $\chi=1/5$, borrowing $3/2$ is uniquely optimal in both. Lower borrowing is therefore preferable for sufficiently costly enforcement under either protocol, not merely because collective enforcement magnifies the loss. The benefit of risky issuance is not artificially assumed away: without disruption its gains above the safe optimum are $12/25$ and $39/50$ at the market cap. The two-creditor timing limit is economically consequential under independent enforcement even though one creditor can still settle.
+
+All displayed strict comparisons persist under sufficiently small changes in the positive probabilities, quadratic benefit coefficients, linear asset-loss coefficients and disruption cost, holding the timing profiles and funding shares fixed. Indeed, the finite candidate values are continuous in those parameters, the asset-loss coefficients strictly exceed the respective stand-alone fiscal cost per unit of issue for each positive $L$, and the positive slope margins remain positive. If the cash profiles or funding shares also change, the relevant breakpoints must be recalculated. This establishes an open parameter region without asserting that a particular empirical debt level is optimal.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.84\linewidth,height=5.3cm,xmin=0,xmax=1.04,ymin=0,ymax=.34,axis lines=left,xlabel={Disruption cost $\chi$},ylabel={Optimal issue above $6/5$},xtick={0,.2,.4,.6,.8,1},xticklabels={$0$,$0.2$,$0.4$,$0.6$,$0.8$,$1$},ytick={0,.133333,.3},yticklabels={$0$,$2/15$,$3/10$},tick label style={font=\small},legend style={font=\small,draw=none,at={(.97,.96)},anchor=north east},grid=major,grid style={gray!12}]
+\addplot[accent,very thick] coordinates {(0,.3)(.444444,.3)(.444444,.133333)(.515556,.133333)(.515556,0)(1,0)};\addlegendentry{Collective}
+\addplot[gray!85,thick,dashed] coordinates {(0,.3)(.777778,.3)(.777778,.133333)(.782222,.133333)(.782222,0)(1,0)};\addlegendentry{Independent}
+\end{axis}
+\end{tikzpicture}
+\caption{Optimal borrowing under the two protocols. The collective rule switches at $4/9$ and $116/225$; the independent rule switches at $7/9$ and $176/225$. At a switch the adjoining issue amounts both maximize welfare; vertical segments indicate jumps, not intermediate optimal issues.}\label{fig:welfare}
+\end{figure}
+
+\subsection{More than one further shock}\label{sec:repeat}
+The tree certificate in Appendix~\ref{app:tree} permits a distinct creditor acceptance row at every successive history. If the required values are $d_r=\beta_r L$ with $\beta_r\ge0$ and at least one positive coefficient, the exact all-acceptance ceiling on a finite tree is
+\begin{equation}
+ L_{\rm tree}=\inf_{\lambda\ge0:\,\lambda\cdot\beta>0}
+ \frac{\sum_v c_v\omega_v(\lambda)}{\lambda\cdot\beta}.
+ \label{eq:tree-ceiling}
+\end{equation}
+This follows by substituting $d_r=\beta_rL$ in the necessary and sufficient tree inequalities. It accounts for payments made before uncertainty resolves: a common-prefix payment is chosen once and cannot be conditioned on the next shock. Additional participation rows weakly reduce the ceiling for a fixed tree and fixed rights. Enlarging the set of adverse histories likewise weakly reduces feasible proceeds when the original constraints are preserved. The formula does not imply that an entirely different maturity or income process must have a lower ceiling.
+
+A tractable repeated-observation welfare extension makes the number of future shocks explicit while holding fixed the issue-to-settlement horizon. Issue after the initial shock at date zero; let $k\ge1$ independent observation rounds occur before a common settlement date one. Each round has probability $\rho\in(0,1)$ of a timing disruption, and profile $B$ is absorbing after any such disruption; otherwise the final profile is $A$. There are no pre-settlement fiscal payments. The terminal secured rights are the same $a_iL$ as above. At any earlier review date $u\in[0,1)$ a creditor's outside value equals $q_i^{1-u}a_iL$, backed by a separate right with that value; exercise extinguishes its associated terminal claim and there is no duplicate recovery. Terminal recovery is exactly $a_iL$ in either regime. If early refusal is possible but creditors accept at indifference and the sovereign commits to the review protocol without an early voluntary enforcement option, earlier participation holds by backward induction. This is a particular multi-review game, not a general equilibrium characterization of arbitrary strategic renegotiation. The issue date and settlement date are held fixed as the number of intervening observations changes. Its terminal welfare is given by the same settlement model with
+\begin{equation}
+ p_B(k)=1-(1-\rho)^k,\qquad
+ U_{\chi,k}(L)=\mathcal B(L)-(1-p_B(k))C_A^{\rm regime}(L;\chi)-p_B(k)C_B^{\rm regime}(L;\chi),
+ \label{eq:repeat}
+\end{equation}
+where $C_s^{\rm regime}$ is the full state cost for the collective or independent protocol. Safe proceeds remain $6/5$ because both terminal profiles remain possible; the probability of encountering the binding profile changes. For $\rho=1/2$, moving from one to two further observation rounds changes $p_B$ from $1/2$ to $3/4$. Direct substitution in the candidate comparison gives the collective safe-optimal threshold $63/100$ and independent threshold $93/100$ at two rounds, instead of $116/225$ and $176/225$ at one. At $\chi=9/10$ the independent optimum is safe after one further round but risky at the cap after two; the safe welfare at two rounds is $867/100$, below $48/5-9/10=87/10$. The increase in the threshold is a warning against an unconditional claim that more shocks always imply a smaller welfare-maximizing issue. In this example additional exposure to profile $B$ lowers safe-issue welfare while the cost at the risky cap is unchanged across profiles. Other primitives can reverse the comparative static. An exact sufficient condition clarifies when the intuitive prediction does hold. For a fixed issue domain and either protocol, let $\Gamma(L)=C_B^{\rm regime}(L;\chi)-C_A^{\rm regime}(L;\chi)$. If $\Gamma$ is nondecreasing in $L$, then the smallest and largest welfare-maximizing issues are nonincreasing in the adverse-profile probability $p_B$, hence in $k$. To prove this, write $U_p(L)=\mathcal B(L)-C_A^{\rm regime}(L;\chi)-p\Gamma(L)$. For $p'>p$ and respective optimal issues $L',L$, adding the two optimality inequalities gives $(p'-p)[\Gamma(L')-\Gamma(L)]\le0$. If $L'>L$, monotonicity forces equality, and both issues are optimal at both probabilities; choosing the smallest (or largest) maximizers excludes a strict increase. The example violates this condition because the state-cost difference falls again when both profiles enforce. Both the multi-history ceiling and the welfare decision use the same timing frontier.
+
+\section{Liquidity reserves: scope of the accounting result}\label{sec:reserve}
+A reserve financed from proceeds must be paid for at issuance. In a single-creditor model with good-state capacity $R_g$, bad-state PV capacity $R_b$, pledge cap $E_c$ and adverse probability $p$, suppose safe competitive proceeds are $S_1(0)=(1-p)R_g+p\min(E_c,R_b)$. If a reserve $r$ costing $r$ is available only in the adverse state, $S_1(r)=(1-p)R_g+p\min(E_c,R_b+r)$, so $S_1(r)-r\le S_1(0)-(1-p)r$. If it is also usable in the favorable state so the good-state payment cap rises to $R_g+r$, and all other limits are unchanged, the correct expression is instead
+\begin{equation}
+ S_1(r)-r=S_1(0)-p\{r-[\min(E_c,R_b+r)-\min(E_c,R_b)]\}\le S_1(0).
+ \label{eq:reserve-one}
+\end{equation}
+The net proceeds can be unchanged when the bad-state constraint is unsaturated; the strict adverse-only bound is not general. These are accounting statements in a one-creditor model, not a theorem against reserves or a welfare comparison.
+
+With heterogeneous creditors and a fixed funding mix, even the weak bound in \eqref{eq:reserve-one} need not carry over. A reserve can free existing resources by altering their joint allocation. For an exact example, use $q_P=1,q_I=1/2$, root shares $3/4,1/4$, and a capacity of three at date 2 only, in every history. Local requirements are $3L/4$ and $L/2$. With no reserve, cash cost is $(3/4+4/2)L=11L/4$, so the safe ceiling is $12/11$. Add a stored reserve of $r=1/4$ at date 0 of every history, funded at unit cost from gross proceeds. At the new optimum the reserve is all assigned to $I$, whose remaining recovery costs four per unit at date 2. The late-resource constraint is $11L/4-4r\le3$; it is attained at $L=16/11$, where $L/2\ge r$. Necessity follows from the unit value of early cash to $I$ and the fourfold late cost: no alternative use of the reserve saves more late cash. Net immediately deployable proceeds are then $16/11-1/4=53/44>48/44=12/11$. The reserve has not created resources; it has relaxed a joint timing constraint on the existing capacity. This comparison assumes the funding mix and rights scale with gross issuance, reserve technology has unit cost, and the sovereign prefers settlement where feasible. The entire reserve frontier follows by allocating early liquidity first to $I$ up to its reservation $L/2$, then to $P$. For $r\le L/2$, the remaining late-cash requirement is $11L/4-4r$; for $L/2\le r$, it is $(5L/4-r)^+$. Both are necessary and attainable by the earliest-payment allocation, which minimizes the required late cash. Equating to the available late cash of three yields
+\begin{equation}
+ S_2(r)=\begin{cases}(12+16r)/11,&0\le r\le2,\\4(3+r)/5,&r\ge2,\end{cases}\quad
+ S_2(r)-r=\begin{cases}(12+5r)/11,&0\le r\le2,\\(12-r)/5,&r\ge2.\end{cases}
+ \label{eq:reserve-full}
+\end{equation}
+The maximum net safe proceeds are exactly two, at $r=2$ (gross proceeds four); net proceeds rise strictly up to that reserve and decline thereafter. The issue-funded reserve requires $r\le S_2(r)$, so the admissible range ends at $r=12$ absent further limits. A different reserve funding price, secured-claim cap, freely chosen mix or opportunity cost changes the result. This is an exact issuance-capacity result, not an argument for unlimited borrowing or a proof that the maximum-reserve policy maximizes welfare.
+
+\section{A diagnostic for joint restructuring feasibility}\label{sec:diagnostic}
+For two creditor classes, the positive-part transform is not merely an ordering device. Given the fiscal envelope and actual reservation values, define the finite set of thresholds $\mathcal K=\{0,1\}\cup\{(q_j/q_i)^t:0\le t\le T\}$. The exact acceptance test is
+\begin{equation}
+ d_i\le Z_i(c),\qquad
+ k d_i+d_j\le k Z_i(c)+K_c(k)\quad\forall k\in\mathcal K.
+ \label{eq:diagnostic}
+\end{equation}
+Indeed the difference between the two sides is affine between successive knots; outside $[0,1]$ the extra constraints reduce to the individual bounds. A diagnostic implementation can report the violating threshold, the required values, and the minimum contemporaneous fiscal addition. For $n$ classes define
+\begin{equation}
+ \Delta_0(c,d)=\max_{0\le\lambda_i\le1}\{\lambda\cdot d-h_c(\lambda)\}.
+ \label{eq:repair-local}
+\end{equation}
+The zero vector makes the maximum nonnegative. An added unit of date-zero cash increases support by $\max_i\lambda_i$, so by positive homogeneity $\Delta_0$ is exactly the minimum additional date-zero fiscal cash needed to make $d$ feasible. With two classes, \eqref{eq:pair-support} gives the equivalent finite computation
+\[
+ \Delta_0=\max\{0,d_i-Z_i(c),\max_{k\in\mathcal K}[kd_i+d_j-kZ_i(c)-K_c(k)]\}.
+\]
+For more classes use the joint program, not a collection of pairwise tests. Even with equal rates three reservations can pass every pair test but fail jointly: if total PV is one, three reservations of $1/2$ are an example. With the pair in Table~\ref{tab:two} and reservations $(3/4,5/4)$, profile $A$ needs no added cash, while profile $B$ needs $1/8$: $k=1/2$ certifies this and an extra $1/8$ paid early to $I$ frees $1/4$ of its date-one cash. For transfer liquidity rather than fiscal additions use Proposition~\ref{prop:trade}; these are different repair mechanisms.
+
+The proposed diagnostic is relevant where different creditor classes cannot consolidate claims or cannot shift resources costlessly. As institutional context, the Paris Club's comparability methodology uses the change in present value, the change in nominal debt service over the program period and the change in duration. Its low-income-country calculations use a common 5 percent discount rate; it also uses discount-rate sensitivity for market-access borrowers \cite{parisclub,worldbankdiscount}. A common evaluation rate is a reporting convention, not proof that all creditors' subjective reservation values use that rate. Cross-class comparisons under the Common Framework are one possible application. Powell~\cite{powell} argues that, because creditor preferences differ, a strict comparability rule between all creditor groups could make matters worse, and proposes an auction of new debt instruments instead. The model neither assumes that official claims are universally nontradable nor equates private market yields with legally relevant outside options. Such restrictions and rights must be assessed separately. A fiscal-resource frontier is not itself a burden-sharing or fairness criterion, and the diagnostic does not supplant the existing metrics or a complete debt sustainability analysis. It identifies an additional joint-allocation constraint when the inputs are known.
+
+There is also a precise limit to the information argument. On a fixed finite $T+1$-date grid, $T+1$ distinct present-value observations identify the whole cash profile (Theorem~\ref{thm:timing}(ii)); fewer generally do not. For any prescribed finite list of exponential valuations, a sufficiently long date grid admits nonzero PV-preserving polynomial perturbations. Matching finitely many additional linear timing metrics also leaves a null space if their combined rank is below the number of dates, but this is not a claim that arbitrary nonlinear statistics fail. The $K$-transform is exact for a pair of classes and its slope jumps identify dated resources; the multilateral support function is exact for all classes. This supplements PV and duration information without treating any one metric as a complete ranking of restructuring packages.
+
+\section{Conclusion}
+The limit of sovereign debt restructuring is a joint constraint: dated fiscal resources must support all enforceable reservation payoffs at once. The timing frontier identifies when equal individual present values fail to reveal that constraint. Its classical convex-order representation yields an exact finite diagnostic and, upon matching a third distinct valuation, a nonranking corollary. The same frontier constrains financing under renewed acceptance and determines the states in which enforcement must occur. The economic decision is therefore not simply to minimize debt: borrowing can be zero, safe and positive, or risky if the extra benefits justify its costs. A strict example establishes that lower borrowing can dominate a larger issue under both collective and independent enforcement.
+
+Segmentation is central. Costless, liquid intercreditor consolidation removes this particular timing conflict up to the patient-valued aggregate resource limit. With limited liquidity the exact remaining restriction is quantified by Proposition~\ref{prop:trade}. Repeated shocks are represented by nonanticipative participation constraints and, in the welfare extension, multiple observations before settlement. The analysis does not claim that more shocks necessarily lower the welfare optimum. The remaining assumptions are a finite resource envelope, specified enforceable rejection rights, linear creditor valuations, restricted transfers and a specified funding and bargaining protocol. Endogenous growth, creditor competition across classes, changes in priorities, costly storage and strategic bargaining can alter the model. The contribution is the connection between joint timing feasibility and sovereign issuance under those assumptions, not a universal debt ratio or a new general theory of limited commitment.
+
+\section{How this work was carried out}\label{sec:ai}
+
+This work was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude
+Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step
+guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and
+set the standards of verification. Under that direction the AI systems were used to derive and check the
+proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.
+
+Status of the claims. The statements and proofs of Sections~\ref{sec:local} to~\ref{sec:diagnostic} and of
+the appendices were derived again by hand in a separate AI-assisted reading. It found no error in a statement
+or in a formula. Every number in the examples was recomputed in exact rational arithmetic. The programs that
+accompany the paper were read line by line and run a second time in a separate run; they reproduce the saved
+outputs. Six further checks were written independently for claims that the original programs do not test
+directly, among them Theorem~\ref{thm:timing}(i) by direct linear programs on 294 pairs of profiles, the
+example after Corollary~\ref{cor:crossing}, the repairs of Appendix~\ref{app:tree} and the coupon example of
+Appendix~\ref{app:benchmarks}; all of them pass (Appendix~\ref{app:replication}).
+Before this version the related literature was searched again and each of the 45 references was checked against the record of its publisher or registry. One description was corrected and five references were added, among them the fair-division literature in which the joint feasible set of Section~\ref{sec:local} is already described. We did not find an earlier statement of the ordering of acceptance frontiers in Theorem~\ref{thm:timing}, of Corollary~\ref{cor:crossing}, of the ceilings of Theorem~\ref{thm:finance} or of Proposition~\ref{prop:trade}.
+
+The following limits should be kept in mind. The paper is theoretical: every example is constructed, and no
+country data or calibration is used. The results are conditional on linear creditor valuations with constant
+discount factors, a given fiscal envelope, specified rejection rights, restricted transfers between creditors
+and the stated funding and bargaining protocols; Section~\ref{sec:trading} shows how far liquid trading between
+creditors removes the restriction. The description of the joint feasible set, the convex order, lift zonoids, linear-programming duality and the
+limited-commitment wedge are classical and are used, not claimed. The welfare results are shown in a constructed
+example and on an open set of parameters around it, not in general, and the paper does not say that more shocks
+always lower the best issue. The diagnostic of Section~\ref{sec:diagnostic} is not a comparability-of-treatment
+test and not a debt sustainability analysis. The computations supplement the proofs; they say nothing about
+empirical relevance.
+
+\begin{thebibliography}{99}
+\bibitem{aiyagari} Aiyagari, S. R. (1994). Uninsured idiosyncratic risk and aggregate saving. \emph{Quarterly Journal of Economics}, 109(3), 659--684. \href{https://doi.org/10.2307/2118417}{doi:10.2307/2118417}.
+\bibitem{alvarezjermann} Alvarez, F., and U. J. Jermann (2000). Efficiency, equilibrium, and asset pricing with risk of default. \emph{Econometrica}, 68(4), 775--797. \href{https://doi.org/10.1111/1468-0262.00137}{doi:10.1111/1468-0262.00137}.
+\bibitem{arellano} Arellano, C. (2008). Default risk and income fluctuations in emerging economies. \emph{American Economic Review}, 98(3), 690--712. \href{https://doi.org/10.1257/aer.98.3.690}{doi:10.1257/aer.98.3.690}.
+\bibitem{partial} Arellano, C., X. Mateos-Planas, and J.-V. R\'ios-Rull (2023). Partial default. \emph{Journal of Political Economy}, 131(6), 1385--1439. \href{https://doi.org/10.1086/722934}{doi:10.1086/722934}.
+\bibitem{barbanel} Barbanel, J. B. (2005). \emph{The Geometry of Efficient Fair Division}. With an introduction by A. D. Taylor. Cambridge University Press. \href{https://doi.org/10.1017/CBO9780511546679}{doi:10.1017/CBO9780511546679}.
+\bibitem{ben-tal} Ben-Tal, A., A. Goryashko, E. Guslitzer, and A. Nemirovski (2004). Adjustable robust solutions of uncertain linear programs. \emph{Mathematical Programming}, 99(2), 351--376. \href{https://doi.org/10.1007/s10107-003-0454-y}{doi:10.1007/s10107-003-0454-y}.
+\bibitem{boltonjeanne} Bolton, P., and O. Jeanne (2009). Structuring and restructuring sovereign debt: The role of seniority. \emph{Review of Economic Studies}, 76(3), 879--902. \href{https://doi.org/10.1111/j.1467-937X.2009.00541.x}{doi:10.1111/j.1467-937X.2009.00541.x}.
+\bibitem{borensztein} Borensztein, E., and P. Mauro (2004). The case for GDP-indexed bonds. \emph{Economic Policy}, 19(38), 166--216. \href{https://doi.org/10.1111/j.1468-0327.2004.00121.x}{doi:10.1111/j.1468-0327.2004.00121.x}.
+\bibitem{bulowforget} Bulow, J., and K. Rogoff (1989a). Sovereign debt: Is to forgive to forget? \emph{American Economic Review}, 79(1), 43--50. \href{https://www.jstor.org/stable/1804772}{JSTOR:1804772}.
+\bibitem{bulowrecontract} Bulow, J., and K. Rogoff (1989b). A constant recontracting model of sovereign debt. \emph{Journal of Political Economy}, 97(1), 155--178. \href{https://doi.org/10.1086/261596}{doi:10.1086/261596}.
+\bibitem{consiglio} Consiglio, A., and S. A. Zenios (2015). Risk management optimization for sovereign debt restructuring. \emph{Journal of Globalization and Development}, 6(2), 181--213. \href{https://doi.org/10.1515/jgd-2015-0015}{doi:10.1515/jgd-2015-0015}.
+\bibitem{cruces} Cruces, J. J., and C. Trebesch (2013). Sovereign defaults: The price of haircuts. \emph{American Economic Journal: Macroeconomics}, 5(3), 85--117. \href{https://doi.org/10.1257/mac.5.3.85}{doi:10.1257/mac.5.3.85}.
+\bibitem{dubins} Dubins, L. E., and E. H. Spanier (1961). How to cut a cake fairly. \emph{American Mathematical Monthly}, 68(1), 1--17. \href{https://doi.org/10.1080/00029890.1961.11989615}{doi:10.1080/00029890.1961.11989615}.
+\bibitem{eaton} Eaton, J., and M. Gersovitz (1981). Debt with potential repudiation: Theoretical and empirical analysis. \emph{Review of Economic Studies}, 48(2), 289--309. \href{https://doi.org/10.2307/2296886}{doi:10.2307/2296886}.
+\bibitem{epstein} Epstein, L. G., and M. Schneider (2003). Recursive multiple-priors. \emph{Journal of Economic Theory}, 113(1), 1--31. \href{https://doi.org/10.1016/S0022-0531(03)00097-8}{doi:10.1016/S0022-0531(03)00097-8}.
+\bibitem{fernandez} Fern\'andez, R., and A. Martin (2014). The long and the short of it: Sovereign debt crises and debt maturity. NBER Working Paper 20786. \href{https://doi.org/10.3386/w20786}{doi:10.3386/w20786}.
+\bibitem{gelpern} Gelpern, A., S. Horn, S. Morris, B. Parks, and C. Trebesch (2023). How China lends: A rare look into 100 debt contracts with foreign governments. \emph{Economic Policy}, 38(114), 345--416. \href{https://doi.org/10.1093/epolic/eiac054}{doi:10.1093/epolic/eiac054}.
+\bibitem{ghosalmiller} Ghosal, S., and M. Miller (2015). Writing-down debt with heterogeneous creditors: Lock laws and late swaps. \emph{Journal of Globalization and Development}, 6(2), 239--255 (issue dated 2015; published online 19 February 2016). \href{https://doi.org/10.1515/jgd-2015-0017}{doi:10.1515/jgd-2015-0017}.
+\bibitem{ghosh} Ghosh, A. R., J. I. Kim, E. G. Mendoza, J. D. Ostry, and M. S. Qureshi (2013). Fiscal fatigue, fiscal space and debt sustainability in advanced economies. \emph{Economic Journal}, 123(566), F4--F30. \href{https://doi.org/10.1111/ecoj.12010}{doi:10.1111/ecoj.12010}.
+\bibitem{gollier} Gollier, C., and R. Zeckhauser (2005). Aggregation of heterogeneous time preferences. \emph{Journal of Political Economy}, 113(4), 878--896. \href{https://doi.org/10.1086/430853}{doi:10.1086/430853}.
+\bibitem{guerson} Guerson, A. D. (2021). Optimal state contingent sovereign debt instruments. IMF Working Paper 21/230. \href{https://doi.org/10.5089/9781513595917.001}{doi:10.5089/9781513595917.001}.
+\bibitem{hartmoore} Hart, O., and J. Moore (1998). Default and renegotiation: A dynamic model of debt. \emph{Quarterly Journal of Economics}, 113(1), 1--41. \href{https://doi.org/10.1162/003355398555496}{doi:10.1162/003355398555496}.
+\bibitem{hatchondoexchange} Hatchondo, J. C., L. Martinez, and C. Sosa-Padilla (2014). Voluntary sovereign debt exchanges. \emph{Journal of Monetary Economics}, 61, 32--50. \href{https://doi.org/10.1016/j.jmoneco.2013.11.002}{doi:10.1016/j.jmoneco.2013.11.002}.
+\bibitem{hatchondodilution} Hatchondo, J. C., L. Martinez, and C. Sosa-Padilla (2016). Debt dilution and sovereign default risk. \emph{Journal of Political Economy}, 124(5), 1383--1422. \href{https://doi.org/10.1086/688081}{doi:10.1086/688081}.
+\bibitem{imf2014} International Monetary Fund (2014). The Fund's lending framework and sovereign debt---preliminary considerations. Policy Paper 2014/027. \href{https://doi.org/10.5089/9781498343350.007}{doi:10.5089/9781498343350.007}.
+\bibitem{imf2020} International Monetary Fund (2020). The international architecture for resolving sovereign debt involving private-sector creditors---recent developments, challenges, and reform options. Policy Paper 2020/043. \href{https://doi.org/10.5089/9781513557472.007}{doi:10.5089/9781513557472.007}.
+\bibitem{kehoellevine} Kehoe, T. J., and D. K. Levine (1993). Debt-constrained asset markets. \emph{Review of Economic Studies}, 60(4), 865--888. \href{https://doi.org/10.2307/2298103}{doi:10.2307/2298103}.
+\bibitem{kocherlakota} Kocherlakota, N. R. (1996). Implications of efficient risk sharing without commitment. \emph{Review of Economic Studies}, 63(4), 595--609. \href{https://doi.org/10.2307/2297795}{doi:10.2307/2297795}.
+\bibitem{koshevoymosler} Koshevoy, G., and K. Mosler (1998). Lift zonoids, random convex hulls and the variability of random vectors. \emph{Bernoulli}, 4(3), 377--399. \href{https://doi.org/10.2307/3318721}{doi:10.2307/3318721}.
+\bibitem{kozack} Kozack, J. A. (2005). Considerations in the choice of the appropriate discount rate for evaluating sovereign debt restructurings. IMF Policy Discussion Paper 05/9. \href{https://doi.org/10.5089/9781451975840.003}{doi:10.5089/9781451975840.003}.
+\bibitem{krugman} Krugman, P. (1988). Financing vs. forgiving a debt overhang. \emph{Journal of Development Economics}, 29(3), 253--268. \href{https://doi.org/10.1016/0304-3878(88)90044-2}{doi:10.1016/0304-3878(88)90044-2}.
+\bibitem{ligon} Ligon, E., J. P. Thomas, and T. Worrall (2002). Informal insurance arrangements with limited commitment: Theory and evidence from village economies. \emph{Review of Economic Studies}, 69(1), 209--244. \href{https://doi.org/10.1111/1467-937X.00204}{doi:10.1111/1467-937X.00204}.
+\bibitem{marcet} Marcet, A., and R. Marimon (2019). Recursive contracts. \emph{Econometrica}, 87(5), 1589--1631. \href{https://doi.org/10.3982/ECTA9902}{doi:10.3982/ECTA9902}.
+\bibitem{mendoza} Mendoza, E. G., and P. M. Oviedo (2004). Public debt, fiscal solvency and macroeconomic uncertainty in Latin America: The cases of Brazil, Colombia, Costa Rica, and Mexico. NBER Working Paper 10637. \href{https://doi.org/10.3386/w10637}{doi:10.3386/w10637}.
+\bibitem{mihalache} Mihalache, G. (2020). Sovereign default resolution through maturity extension. \emph{Journal of International Economics}, 125, 103326. \href{https://doi.org/10.1016/j.jinteco.2020.103326}{doi:10.1016/j.jinteco.2020.103326}.
+\bibitem{parisclub} Paris Club (n.d.). Methodology: The comparability of treatment. Institutional guidance, accessed December 2026. \href{https://clubdeparis.org/en/sites/clubdeparis/accueil/club-de-paris/methodologie.html}{Paris Club methodology}.
+\bibitem{powell} Powell, A. (2026). Comparability of treatment: Where do we stand? Working paper, Center for Global Development, 18 June 2026. \href{https://www.cgdev.org/publication/comparability-treatment-where-do-we-stand}{CGD publication}.
+\bibitem{riedel} Riedel, F. (2004). Dynamic coherent risk measures. \emph{Stochastic Processes and their Applications}, 112(2), 185--200. \href{https://doi.org/10.1016/j.spa.2004.03.004}{doi:10.1016/j.spa.2004.03.004}.
+\bibitem{roch} Roch, F., and F. Rold\'an (2023). Uncertainty premia, sovereign default risk, and state-contingent debt. \emph{Journal of Political Economy Macroeconomics}, 1(2), 334--370. \href{https://doi.org/10.1086/723950}{doi:10.1086/723950}.
+\bibitem{shaked} Shaked, M., and J. G. Shanthikumar (2007). \emph{Stochastic Orders}. Springer. \href{https://doi.org/10.1007/978-0-387-34675-5}{doi:10.1007/978-0-387-34675-5}.
+\bibitem{sturzenegger} Sturzenegger, F., and J. Zettelmeyer (2008). Haircuts: Estimating investor losses in sovereign debt restructurings, 1998--2005. \emph{Journal of International Money and Finance}, 27(5), 780--805. \href{https://doi.org/10.1016/j.jimonfin.2007.04.014}{doi:10.1016/j.jimonfin.2007.04.014}.
+\bibitem{szabo} Szab\'o, B., and B. Zs\'ot\'er (2026). A rule-based decision analytics approach to sovereign debt restructuring under constrained equal awards and equilibrium restoration. \emph{Decision Analytics Journal}, 21, 100745. \href{https://doi.org/10.1016/j.dajour.2026.100745}{doi:10.1016/j.dajour.2026.100745}.
+\bibitem{thomasworrall} Thomas, J. P., and T. Worrall (1988). Self-enforcing wage contracts. \emph{Review of Economic Studies}, 55(4), 541--554. \href{https://doi.org/10.2307/2297404}{doi:10.2307/2297404}.
+\bibitem{worldbankdiscount} World Bank (n.d.). Grant element calculations: Discount rate. International Development Association, accessed December 2026. \href{https://ida.worldbank.org/en/financing/debt/grant-element-calculations}{IDA guidance}.
+\bibitem{yue} Yue, V. Z. (2010). Sovereign default and debt renegotiation. \emph{Journal of International Economics}, 80(2), 176--187. \href{https://doi.org/10.1016/j.jinteco.2009.11.004}{doi:10.1016/j.jinteco.2009.11.004}.
+\end{thebibliography}
+
+\appendix
+\section{General tree certificate and liquidity repair}\label{app:tree}
+Let $v$ index the nodes of a finite observed-history tree, each with capacity $c_v\ge0$. There is one payment decision $x_{iv}$ per creditor and node, so allocations are nonanticipative. Each participation row $r$ identifies a creditor $i(r)$ and a conditional valuation with nonnegative weights $a_{rv}$ supported on descendants of the negotiation node. Let $d_r$ be its specified continuation reservation value, net of previously executed payments. The rows are taken as fixed in the allocation problem; endogenous outstanding rights must be modeled separately, not counted again as fixed claims after payment. For $\lambda_r\ge0$ define
+\[
+ w_{iv}(\lambda)=\sum_{r:i(r)=i}\lambda_r a_{rv},\quad \omega_v(\lambda)=\max\{0,w_{1v},\ldots,w_{nv}\}.
+\]
+The necessary and sufficient condition for creditor acceptance at every modeled history is $\sum_r\lambda_rd_r\le\sum_v c_v\omega_v(\lambda)$ for all $\lambda\ge0$. Necessity follows by multiplying the acceptance inequalities and maximizing weighted use of each cash unit. For sufficiency, the downward extension of the linear image of the compact resource polytope is closed and convex. A strict separating hyperplane for an infeasible reservation vector must have nonnegative weights (otherwise its support on the downward extension is infinite); its support is exactly the right-hand side. This is the standard separation argument. A positive normalized violation is a certificate of infeasibility, not a subjective probability.
+
+If capacity increments $z_v\ge0$ cost $\eta_v>0$, minimizing $\sum_v\eta_v z_v$ over feasible expanded allocations has dual value
+\[
+ \max_{\lambda\ge0:\,\omega_v(\lambda)\le\eta_v\ \forall v}
+ \left\{\sum_r\lambda_rd_r-\sum_v c_v\omega_v(\lambda)\right\},
+\]
+provided some finite repair exists. This follows by dualizing the acceptance and resource constraints, then minimizing the Lagrangian over payments and increments. In the two-history renewed example of Section~\ref{sec:sequential}, give weights $(1,2,1)$ to $P$'s root condition, $I$'s $A$ condition and $I$'s $B$ condition. Required weighted recovery is $37/8$; maximum resource value is $36/8$. An increment $1/8$ at the root paid to $P$ repairs exactly. An increment $1/8$ at date 0 in $B$ paid to $I$ also repairs exactly: reduce $I$'s date-1 payment by $1/4$, freeing expected value $1/8$ for $P$. The same certificate has marginal weight one at either of those nodes, so neither repair can be smaller. These are external capacity additions, not unfunded new loans.
+
+\section{Contractual restrictions and classical resource benchmarks}\label{app:benchmarks}
+A simple two-date benchmark helps distinguish the main resource mechanism from a coupon cap. With one creditor, current capacity $c$, next-period capacity $m$, factor $q$, and pre-concession balance $b$, an unrestricted fiscal menu has maximum PV $c+qm$. If the enforcement value is $\min(b,e)$, acceptance is feasible iff $\min(b,e)\le c+qm$. No adjustment of the coupon can cure a violation. The test allows concessions to the face amount.
+
+For full contractual repayment instead, choose an immediate payment $x\le\min(c,b)$ and accrual factor $g\in[1,\bar g]$, with final payment $g(b-x)\le m$. When $q\bar g<1$, for fixed $x$ the best value is $x+q\min(\bar g(b-x),m)$; this is increasing in $x$ and hence is maximized at $x^*=\min(c,b)$. Feasibility of full nominal repayment requires $b\le c+m$ (the menu includes $g=1$). For $b>c$, the maximum value is $c+q\min(\bar g(b-c),m)$. Against $\min(b,e)$ this can create a gap at intermediate balances, followed by an upper feasible band when the pledge caps the outside value. For instance $c=1,m=6,q=3/4,\bar g=6/5,e=4$ yields $[0,1]\cup[13/3,7]$. If $\bar g$ permits $1/q$ and $c+qm\ge e$, a yield-matching or lower feasible coupon closes this gap on the full-repayment resource domain $[0,c+m]$: with $b>c$, either $g=1/q$ is affordable and delivers $b$, or choose $g=m/(b-c)\in[1,1/q]$ and deliver $c+qm\ge e$. The difference is contractual, not a general sovereign insolvency limit. With proportional security $\phi b$, $0\le\phi\le1$, and the below-yield menu, the maximum recovery is concave in $b$ on the resource interval (slopes one, then $q\bar g$, then zero), so its superlevel set relative to $\phi b$ is an interval containing zero. A fixed-value pledge is essential to the stated upper-band mechanism.
+
+Finally, with full nominal obligations, no interest and adaptable repayment on a finite tree, the resource-only safe ceiling is $\min_s\sum_t c_{st}$. The earliest affordable policy exhausts the obligation by maturity iff this bound holds, without anticipating shocks. With contractual accrual, discount future cash by the product of accrual factors along the path. These are natural debt-limit benchmarks, not sufficient tests for voluntary creditor acceptance. Both the resource envelope and the set of enforceable rights matter.
+
+\section{Replication}\label{app:replication}
+
+The repository that accompanies the paper holds four programs and their saved outputs. All inputs are
+constructed examples. The programs need Python with \texttt{numpy} and \texttt{scipy} and no network access.
+\begin{itemize}
+\item \texttt{verify\_joint\_timing\_frontiers.py}: the examples of Sections~\ref{sec:local}
+and~\ref{sec:sequential} in exact fractions; the issuance ceiling~\eqref{eq:issuance} against a direct linear
+program on 200 random cases; the three commitment regimes of Table~\ref{tab:limits}; and 150 random
+perturbations that match three to six present values, in which all 1{,}193 pairs of distinct factors show both
+signs of the transform difference, as Corollary~\ref{cor:crossing} requires.
+\item \texttt{verify\_extensions.py}: the welfare values and thresholds of Section~\ref{sec:game} in exact
+fractions and on a rational grid; 732 comparisons of the settlement costs with direct linear programs; 200
+comparisons for the liquidity of Proposition~\ref{prop:trade}; 300 for the diagnostic and the fiscal repair of
+Section~\ref{sec:diagnostic}; 241 points of the reserve frontier~\eqref{eq:reserve-full}; and 120 random trees
+for~\eqref{eq:tree-ceiling}.
+\item \texttt{diagnostic.py}: the diagnostic of Section~\ref{sec:diagnostic} for a given capacity vector,
+discount factors and reservation values, with the example input and output of the reservation vector
+$(3/4,5/4)$ under profile $B$.
+\item \texttt{independent\_checks.py}: the six further checks named in Section~\ref{sec:ai}.
+\end{itemize}
+The saved outputs of the first three programs come from two runs, one with Python 3.13.5, \texttt{numpy} 2.3.5
+and \texttt{scipy} 1.17.0, and one with Python 3.11, \texttt{numpy} 2.4.2 and \texttt{scipy} 1.17.1. The two
+runs agree except in the last digits of two reported rounding errors, which are of order $10^{-12}$ or
+smaller.
+
+\end{document}

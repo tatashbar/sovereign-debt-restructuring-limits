@@ -1,0 +1,7 @@
+Exact strict welfare values, both protocol thresholds, repeated-shock thresholds and 48 rational-grid comparisons passed.
+732 independent LP-based settlement comparisons passed (both protocols at each input).
+200 direct LP versus transfer-support liquidity comparisons passed (60 require positive liquidity); max error 2.309e-14.
+200 two-class finite-knot diagnostics and 100 multilateral fiscal repair primal-dual comparisons passed; max error 1.940e-12.
+241 LP checks of the full reserve frontier passed; exact net maximum 2 at reserve 2.
+120 multistage binary-tree primal-dual ceiling comparisons and root-only relaxation checks passed; max error 3.331e-15.
+All extension checks passed.

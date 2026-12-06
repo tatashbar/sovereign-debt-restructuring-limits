@@ -1,0 +1,49 @@
+{
+  "separate_pv": [
+    3.0,
+    1.5
+  ],
+  "all_separate_tests_pass": true,
+  "jointly_feasible": false,
+  "minimum_extra_date_zero_fiscal_cash": 0.125,
+  "fiscal_repair_certificate_weights": [
+    0.5,
+    1.0
+  ],
+  "intercreditor_transfer": {
+    "possible_even_with_unlimited_liquidity": true,
+    "patient_creditor_index": 0,
+    "minimum_liquidity": 0.25
+  },
+  "two_class_knots": [
+    {
+      "k": 0.0,
+      "K": 1.5,
+      "weighted_demand": 1.25,
+      "weighted_capacity": 1.5,
+      "violation": 0.0
+    },
+    {
+      "k": 0.25,
+      "K": 0.75,
+      "weighted_demand": 1.4375,
+      "weighted_capacity": 1.5,
+      "violation": 0.0
+    },
+    {
+      "k": 0.5,
+      "K": 0.0,
+      "weighted_demand": 1.625,
+      "weighted_capacity": 1.5,
+      "violation": 0.125
+    },
+    {
+      "k": 1.0,
+      "K": 0.0,
+      "weighted_demand": 2.0,
+      "weighted_capacity": 3.0,
+      "violation": 0.0
+    }
+  ],
+  "maximum_local_no_enforcement_issue": 1.2
+}

@@ -1,0 +1,7 @@
+1. Theorem 1(i): 294 profile pairs, inclusion by direct LP agrees with the K ordering (138 nested, 156 not nested).
+2. Corollary 1: in the example with factors 1, 1/2, 1/4 no pair's sets are nested (direct LP, all three pairs).
+3. Appendix A: the renewed example is infeasible; minimum repair is 1/8 at the root and 1/8 at date 0 of B (direct LPs).
+4. Appendix B: feasible balances are [0,1] and [13/3,7] (grid of 0.001 and the exact endpoint 13/3).
+5. Figure 2 switch points 4/9, 116/225 and 7/9, 176/225; reserve frontier joins at r = 2 and ends at r = 12.
+6. Trading example: the ceiling with liquidity W is min{3/2, 2(3+W)/5} (direct LPs, both profiles).
+All independent checks passed.

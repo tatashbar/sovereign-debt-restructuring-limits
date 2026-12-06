@@ -1,0 +1,52 @@
+{
+  "title": "The limits of sovereign debt restructuring and optimal borrowing under repeated shocks",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>Can a sovereign fail to restructure voluntarily even when available resources have unchanged present value for every creditor? We characterize joint acceptance under heterogeneous discount factors and a shared dated fiscal budget. For two valuation classes, a positive-part transform exactly orders the acceptance frontiers; matching a third distinct exponential valuation rules out a uniform ranking of any distinct-rate pair after a nontrivial timing change. Individual present values generally do not identify joint feasibility. We derive exact financing ceilings under sequential participation, including arbitrary finite shock trees, and establish how much liquid intercreditor funding would remove the timing constraint. The same frontier enters a competitive issuance and settlement model with explicit rejection payoffs. Lower borrowing can maximize welfare under either collective or independent enforcement, with strict preferences and an open set of parameters. The results are conditional on restricted claim transfers, fiscal capacities and credible enforcement alternatives. A finite-knot diagnostic complements, rather than replaces, debt sustainability and comparability assessments. The analysis is theoretical and uses no country data or empirical calibration.</p><p><strong>Status.</strong> The statements and proofs were derived again by hand in a separate AI-assisted reading, which found no error in a statement or in a formula. Every number in the examples was recomputed in exact rational arithmetic. The programs were run a second time in a separate run and reproduce the saved outputs, and six further checks were written independently; all pass. The related literature was searched again and each of the 45 references was checked against the record of its publisher or registry. Limits: the paper is theoretical and every example is constructed; the results are conditional on linear creditor valuations with constant discount factors, a given fiscal envelope, stated rejection rights, restricted transfers between creditors and the stated funding and bargaining protocols; the description of the joint feasible set (the individual pieces set of fair division: Dubins and Spanier 1961, Barbanel 2005), the convex order, lift zonoids, linear-programming duality and the limited-commitment wedge are classical and are used, not claimed; the welfare results are shown in a constructed example and on an open set of parameters around it, not in general; the diagnostic is not a comparability-of-treatment test and not a debt sustainability analysis.</p><p><strong>How this work was carried out.</strong> This work was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "sovereign debt",
+    "debt restructuring",
+    "creditor heterogeneity",
+    "timing of fiscal capacity",
+    "limited commitment",
+    "optimal borrowing",
+    "convex order"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1080/00029890.1961.11989615",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/CBO9780511546679",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/3318721",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1515/jgd-2015-0017",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1111/j.1467-937X.2009.00541.x",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}
