@@ -46,7 +46,7 @@ in the first place, when further shocks can follow?
   from the literature on limited commitment.
 - Bargaining with creditors of different patience: Ghosal and Miller (2015). Their object is a bargaining
   mechanism with early and late exchanges, not the division of a fixed dated budget.
-- No earlier statement was found of the ordering of acceptance frontiers in Theorem 1, of Corollary 1, of the
+- We did not find an earlier statement of the ordering of acceptance frontiers in Theorem 1, of Corollary 1, of the
   ceilings of Theorem 2 or of Proposition 1.
 
 ## Limits
@@ -89,7 +89,7 @@ in `paper/` (needs `pgfplots`).
 
 ## How this work was carried out
 
-This work was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2
 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio ("The Studio"),
 https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance;
 see the section of that name in the paper. The author is responsible for the content and for any errors.
